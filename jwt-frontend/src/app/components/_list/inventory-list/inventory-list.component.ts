@@ -1,8 +1,10 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { InventoryService } from '../../../_services/inventory/inventory.service';
 import { CompanyService } from '../../../_services/company/company.service';
+import { CategoryService } from '../../../_services/category/category.service';
 import { Company } from '../../../models/company';
 import { Inventory } from '../../../models/inventory';
+import { Category } from '../../../models/category';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Modal } from 'bootstrap';
@@ -22,6 +24,8 @@ export class InventoryListComponent {
   companyDetails: Company | null = null;
   inventories: Inventory[] = [];
   selectedInventory: Inventory | null = null;
+  categories: Category[] = [];
+  selectedCategoryFilter: number = 0;
   newInventory: Inventory = { id: 0, productName: '', description: '', qtyInStock: 0 , price: 0 };
   errorMessage: string = '';
   filteredInventories: Inventory[] = [];
@@ -31,7 +35,7 @@ export class InventoryListComponent {
   private editModalInstance: Modal | null = null;
   private addModalInstance: Modal | null = null;
 
-  constructor(private companyService: CompanyService, private inventoryService: InventoryService, private route: ActivatedRoute) {}
+  constructor(private companyService: CompanyService, private inventoryService: InventoryService, private categoryService: CategoryService, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     const companyId = Number(this.route.snapshot.paramMap.get('companyId'));
@@ -55,6 +59,16 @@ export class InventoryListComponent {
       },
     });
   
+    this.categoryService.getCategories(companyId).subscribe({
+      next: (data) => {
+        this.categories = data;
+      },
+      error: (error) => {
+        console.error('Error fetching categories', error);
+        // Categories are optional, so we don't show an error
+      },
+    });
+
     this.companyService.getCompanyDetails(companyId).subscribe({
       next: (company) => {
         this.companyDetails = company;
@@ -105,9 +119,9 @@ export class InventoryListComponent {
     this.addModalInstance = null;
   }
 
-  onUpdateInventory(productName: string, description: string, qtyInStock: any, price: any): void {
+  onUpdateInventory(productName: string, description: string, qtyInStock: any, price: any, category?: Category): void {
     if (!this.selectedInventory) return;
-    this.selectedInventory = { ...this.selectedInventory, productName, description, qtyInStock, price};
+    this.selectedInventory = { ...this.selectedInventory, productName, description, qtyInStock, price, category};
   
     this.inventoryService.updateInventory(this.selectedInventory.id, this.selectedInventory).subscribe({
       next: (updatedInventory) => {
@@ -191,6 +205,22 @@ export class InventoryListComponent {
       });
     } else {
       this.fetchInventoriesByCompanyId(this.companyId); // Reset to original inventory list when toggle is off
+    }
+  }
+
+  onFilterByCategory(): void {
+    if (this.selectedCategoryFilter > 0) {
+      this.inventoryService.getInventoriesByCategory(this.companyId, this.selectedCategoryFilter).subscribe({
+        next: (data) => {
+          this.filteredInventories = data;
+        },
+        error: (error) => {
+          console.error('Error filtering inventory by category', error);
+          this.errorMessage = 'Failed to filter inventory by category. Please try again.';
+        },
+      });
+    } else {
+      this.fetchInventoriesByCompanyId(this.companyId); // Reset to original inventory list when no filter
     }
   }
 }

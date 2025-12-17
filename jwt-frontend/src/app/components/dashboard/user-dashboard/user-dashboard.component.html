@@ -36,6 +36,12 @@
             <button class="btn btn-outline-primary me-2 fw-bold" [routerLink]="['/inventory-list', companyDetails.id]">
               View Inventory
             </button>
+            <button class="btn btn-outline-secondary me-2 fw-bold" [routerLink]="['/category-list', companyDetails.id]">
+              View Categories
+            </button>
+            <button class="btn btn-outline-info me-2 fw-bold" [routerLink]="['/category-summary', companyDetails.id]">
+              Summary
+            </button>
             <button class="btn btn-outline-secondary fw-bold" [routerLink]="['/employee-list', companyDetails.id]">
               View Employees
             </button>

@@ -32,4 +32,8 @@ export class InventoryService {
   getOutOfStockInventory(companyId: number): Observable<Inventory[]> {
     return this.http.get<Inventory[]>(`${environment.apiUrl}/inventories/${companyId}/out-of-stock`);
   }
+
+  getInventoriesByCategory(companyId: number, categoryId: number): Observable<Inventory[]> {
+    return this.http.get<Inventory[]>(`${environment.apiUrl}/inventories/${companyId}/category/${categoryId}`);
+  }
 }

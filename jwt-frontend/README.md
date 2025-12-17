@@ -1,27 +1,202 @@
-# JwtFrontend
+# Inventory Management System - Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.8.
+## Overview
 
-## Development server
+This is the frontend application for the Inventory Management System, built with **Angular 17** and **Bootstrap 5**. It provides a modern, responsive UI for managing companies, employees, inventory items, and product categories with role-based access control.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Technology Stack
 
-## Code scaffolding
+- **Framework:** Angular 17+
+- **Language:** TypeScript
+- **Styling:** Bootstrap 5 & CSS
+- **HTTP Client:** Angular HttpClient
+- **Routing:** Angular Router
+- **Form Handling:** Angular Forms
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Features
 
-## Build
+### Authentication
+- User registration and login
+- JWT token-based authentication
+- Secure password handling
+- Role-based navigation (ADMIN/USER)
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Dashboard
+- Admin Dashboard for system-wide management
+- User Dashboard for company-specific operations
+- Quick access buttons for different modules
 
-## Running unit tests
+### Company Management
+- View all registered companies (ADMIN)
+- View company details with navigation options
+- Company selection and management
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Employee Management
+- Add new employees to a company
+- View list of employees
+- Edit employee information
+- Delete employees with confirmation
+- Search functionality
 
-## Running end-to-end tests
+### Inventory Management
+- Add inventory items with product details
+- View company inventory in a sortable table
+- Edit inventory items
+- Delete items with confirmation
+- **Search by product name**
+- **Filter out-of-stock items**
+- **Filter by category**
+- **Assign categories to inventory items**
+- Display category information in inventory list
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Category Management (New)
+- Create and manage product categories
+- View all categories for a company
+- Edit category details
+- Delete categories
+- Organize inventory by categories
+- **Category-wise inventory summary**
+  - Total items and value per category
+  - Visual card-based summary view
+  - Summary statistics dashboard
 
-## Further help
+## Installation & Setup
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Prerequisites
+
+- Node.js 18+ and npm 9+
+- Angular CLI 17+
+- Backend API running on `http://localhost:8080`
+
+### Setup Environment
+
+1. Navigate to the frontend directory:
+```bash
+cd jwt-frontend
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Configure API endpoint in `src/environments/environment.ts`:
+```typescript
+export const environment = {
+  apiUrl: 'http://localhost:8080'
+};
+```
+
+### Development Server
+
+Run the development server:
+```bash
+ng serve
+```
+or
+```bash
+npm start
+```
+
+Navigate to `http://localhost:4200/`. The application will automatically reload if you change any source files.
+
+### Production Build
+
+Build the project for production:
+```bash
+ng build --configuration production
+```
+
+The build artifacts will be stored in the `dist/` directory.
+
+## User Roles & Navigation
+
+### ADMIN Role
+- Access to Admin Dashboard
+- Manage all companies
+- View and manage all employees and inventory across companies
+- System-wide oversight
+
+### USER Role
+- Access to User Dashboard
+- View company-specific details
+- Manage employees for their company
+- Manage inventory for their company
+- Manage categories for their company
+
+## Components Overview
+
+### Header Component
+- Navigation bar with responsive menu
+- Login/Logout buttons
+- Role-based navigation links
+
+### Dashboard Components
+- **Admin Dashboard:** Company management cards
+- **User Dashboard:** Company details and navigation buttons
+- **Category Summary:** Category-wise inventory statistics
+
+### List Components
+- **Company List:** View all companies with details
+- **Employee List:** CRUD operations for employees
+- **Inventory List:** CRUD operations with filtering and search
+- **Category List:** CRUD operations for categories
+
+## Services
+
+### AuthService
+- User registration and login
+- Token management
+- Authentication status checks
+
+### CompanyService
+- Company operations and details
+
+### EmployeeService
+- Employee CRUD operations
+
+### InventoryService
+- Inventory CRUD operations
+- Search and filtering
+
+### CategoryService
+- Category CRUD operations
+
+## Guards
+
+### AuthGuard
+- Protects authenticated routes
+- Redirects to login if not authenticated
+
+### RoleGuard
+- Restricts routes based on user role
+- Prevents unauthorized access
+
+## Testing
+
+Run unit tests:
+```bash
+ng test
+```
+
+## Troubleshooting
+
+### CORS Issues
+Ensure the backend has CORS enabled for the frontend URL.
+
+### 401 Unauthorized
+Check if the JWT token is expired. Re-login to get a new token.
+
+### API Connection Errors
+Verify the API endpoint in `environment.ts` matches your backend URL.
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## License
+
+This project is licensed under the MIT License.

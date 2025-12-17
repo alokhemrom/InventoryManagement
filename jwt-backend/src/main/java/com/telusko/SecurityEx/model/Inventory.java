@@ -24,4 +24,9 @@ public class Inventory {
     @JoinColumn(name = "company_id", referencedColumnName = "id", nullable = false)
     @JsonBackReference
     private Company company;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", referencedColumnName = "id", nullable = true)
+    @JsonBackReference
+    private Category category;
 }

@@ -1,0 +1,91 @@
+<div class="container mt-5">
+  <!-- Error message display -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <h2 class="display-6 fw-bold text-primary">Category-wise Inventory Summary</h2>
+    <p class="text-muted">View inventory overview by category</p>
+  </div>
+
+  <!-- Summary Statistics Cards -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="card bg-light border-primary shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title text-primary">Total Inventory Items</h5>
+          <p class="display-4 fw-bold text-primary">{{ totalItems }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card bg-light border-success shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title text-success">Total Inventory Value</h5>
+          <p class="display-4 fw-bold text-success">{{ totalInventoryValue | currency }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Summary Table -->
+  <div class="table-responsive">
+    <table class="table table-striped table-hover shadow-sm text-center align-middle" *ngIf="categorySummaries.length > 0; else noCategories">
+      <thead class="table-primary text-white">
+        <tr>
+          <th scope="col">Category</th>
+          <th scope="col">Description</th>
+          <th scope="col">Item Count</th>
+          <th scope="col">Total Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let summary of categorySummaries">
+          <td class="fw-bold">{{ summary.category.categoryName }}</td>
+          <td>{{ summary.category.description || '-' }}</td>
+          <td>
+            <span class="badge bg-info text-dark">{{ summary.itemCount }}</span>
+          </td>
+          <td class="text-success fw-bold">{{ summary.totalValue | currency }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- No categories message -->
+    <ng-template #noCategories>
+      <div class="alert alert-info text-center mt-3">
+        <p>No inventory data available yet.</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Category Cards View (Alternative) -->
+  <div class="row mt-5">
+    <div class="col-md-6 mb-4" *ngFor="let summary of categorySummaries">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-primary text-white">
+          <h5 class="card-title mb-0">{{ summary.category.categoryName }}</h5>
+        </div>
+        <div class="card-body">
+          <p class="card-text text-muted">{{ summary.category.description }}</p>
+          <div class="row">
+            <div class="col-6">
+              <div class="text-center">
+                <p class="text-muted small mb-1">Items</p>
+                <p class="display-6 fw-bold text-info">{{ summary.itemCount }}</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-center">
+                <p class="text-muted small mb-1">Value</p>
+                <p class="h5 fw-bold text-success">{{ summary.totalValue | currency }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

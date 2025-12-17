@@ -1,0 +1,55 @@
+/* Category Summary Styles */
+.card {
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  border-radius: 8px 8px 0 0;
+  padding: 1rem;
+}
+
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: #0d6efd;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #e7f1ff;
+}
+
+.badge {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.alert-info {
+  border-radius: 8px;
+  border: 1px solid #d1ecf1;
+}
+
+.display-4 {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.display-6 {
+  font-size: 2rem;
+}
+
+.bg-light.border-primary {
+  border-width: 2px;
+}
+
+.bg-light.border-success {
+  border-width: 2px;
+}

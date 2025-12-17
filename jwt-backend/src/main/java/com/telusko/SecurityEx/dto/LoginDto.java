@@ -12,4 +12,3 @@ public class LoginDto {
     private String password;
 }
 
-// Abhijit Shyamal
