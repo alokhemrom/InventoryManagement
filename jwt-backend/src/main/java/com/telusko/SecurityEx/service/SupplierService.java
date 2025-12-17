@@ -40,7 +40,7 @@ public class SupplierService {
         }
     }
 
-    public List<Supplier> getSuppliers() {
+    public List<Supplier> getAllSuppliers() {
         String username = SecurityContextHolder.getContext().getAuthentication().getName(); //this gives current loggedin username
         Users user = userRepo.findByUsername(username);
 

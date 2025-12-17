@@ -32,6 +32,7 @@ export const appRoutes: Routes = [
   { path: 'employee-list/:companyId', component: EmployeeListComponent },
   { path: 'company-list', component: CompanyListComponent },
   { path: 'supplier-list/:companyId', component:SupplierListComponent},
+  { path: 'supplier-list', component:SupplierListComponent},
   {
     path: 'forbidden',
     component: ForbiddenComponent
