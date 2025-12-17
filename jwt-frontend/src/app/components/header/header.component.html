@@ -1,35 +1,89 @@
 <!-- src/app/components/header/header.component.html -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
   <div class="container-fluid">
-    <a class="navbar-brand fs-3 fw-bold" routerLink="/">Inventory Management</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+    <a class="navbar-brand fs-3 fw-bold" routerLink="/">
+      Inventory Management
+    </a>
+
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- LEFT SIDE -->
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
         <li class="nav-item">
-          <a class="nav-link active fs-5" routerLink="/" aria-current="page">Home</a>
+          <a class="nav-link fs-5" routerLink="/">Home</a>
         </li>
+
         <ng-container *ngIf="isLoggedIn">
+
+          <!-- ADMIN DASHBOARD -->
           <li class="nav-item" *ngIf="userRole === 'ADMIN'">
-            <a class="nav-link fs-5" routerLink="/admin/dashboard">Admin Dashboard</a>
+            <a class="nav-link fs-5" routerLink="/admin/dashboard">
+              Admin Dashboard
+            </a>
           </li>
+
+          <!-- USER DASHBOARD -->
           <li class="nav-item" *ngIf="userRole === 'USER'">
-            <a class="nav-link fs-5" routerLink="/user/dashboard">User Dashboard</a>
+            <a class="nav-link fs-5" routerLink="/user/dashboard">
+              User Dashboard
+            </a>
           </li>
+
+          <!-- SUPPLIERS FOR ADMIN -->
+          <li class="nav-item" *ngIf="userRole === 'ADMIN'">
+            <a class="nav-link fs-5"
+               [routerLink]="['/supplier-list', 0]">
+              Suppliers
+            </a>
+          </li>
+
+          <!-- SUPPLIERS FOR USER -->
+          <ng-container *ngIf="userRole === 'USER'">
+            <li class="nav-item"
+                *ngIf="companyId$ | async as cid">
+              <a class="nav-link fs-5"
+                 [routerLink]="['/supplier-list', cid]">
+                Suppliers
+              </a>
+            </li>
+          </ng-container>
+
         </ng-container>
       </ul>
+
+      <!-- RIGHT SIDE -->
       <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
         <li class="nav-item" *ngIf="!isLoggedIn">
-          <a class="nav-link fs-5 text-light" routerLink="/login">Login</a>
-        </li> 
-        <li *ngIf="!isLoggedIn" class="nav-item">
-          <a class="nav-link fs-5 text-light" routerLink="/register" routerLinkActive="active">Register</a>
+          <a class="nav-link fs-5 text-light" routerLink="/login">
+            Login
+          </a>
         </li>
+
+        <li class="nav-item" *ngIf="!isLoggedIn">
+          <a class="nav-link fs-5 text-light" routerLink="/register">
+            Register
+          </a>
+        </li>
+
         <li class="nav-item" *ngIf="isLoggedIn">
-          <a class="nav-link fs-5 text-light" routerLink="/" (click)="logout()">Logout</a>
+          <a class="nav-link fs-5 text-light"
+             (click)="logout()">
+            Logout
+          </a>
         </li>
+
       </ul>
+
     </div>
   </div>
 </nav>

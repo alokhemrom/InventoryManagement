@@ -8,6 +8,7 @@ import { authGuard } from '../_guards/auth.guard';
 import { roleGuard } from '../_guards/role.guard';
 import { ForbiddenComponent } from '../components/forbidden/forbidden.component';
 import { EmployeeListComponent } from '../components/_list/employee-list/employee-list.component';
+import { SupplierListComponent } from '../components/_list/supplier-list/supplier-list.component';
 import { InventoryListComponent } from '../components/_list/inventory-list/inventory-list.component';
 import { CompanyListComponent } from '../components/_list/company-list/company-list.component';
 
@@ -30,6 +31,7 @@ export const appRoutes: Routes = [
   { path: 'inventory-list/:companyId', component: InventoryListComponent },
   { path: 'employee-list/:companyId', component: EmployeeListComponent },
   { path: 'company-list', component: CompanyListComponent },
+  { path: 'supplier-list/:companyId', component:SupplierListComponent},
   {
     path: 'forbidden',
     component: ForbiddenComponent

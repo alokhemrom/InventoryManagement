@@ -1,0 +1,221 @@
+<div class="container mt-5">
+
+  <!-- Error message -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Header -->
+  <div class="text-center mb-4">
+    <h2 class="display-6 fw-bold text-primary">
+      Suppliers for {{ companyDetails?.companyName }}
+    </h2>
+    <p class="text-muted">Manage and view suppliers</p>
+  </div>
+
+  <!-- Supplier list table -->
+  <div class="table-responsive">
+    <table
+      class="table table-striped table-hover shadow-sm text-center align-middle"
+      *ngIf="suppliers.length > 0; else noSuppliers">
+
+      <thead class="table-primary text-white">
+        <tr>
+          <th>ID</th>
+          <th>Supplier Name</th>
+          <th>Contact Person</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let supplier of suppliers">
+          <td>{{ supplier.id }}</td>
+          <td>{{ supplier.supplierName }}</td>
+          <td>{{ supplier.contactPerson }}</td>
+          <td>{{ supplier.email }}</td>
+          <td>{{ supplier.phone }}</td>
+          <td>{{ supplier.address }}</td>
+          <td>
+            <button
+              class="btn btn-sm btn-outline-secondary me-2 fw-bold"
+              (click)="onEditSupplier(supplier)">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+
+            <button
+              class="btn btn-sm btn-outline-danger fw-bold"
+              (click)="onDeleteSupplier(supplier.id)">
+              <i class="fas fa-trash-alt"></i> Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Add supplier button -->
+    <div class="d-flex justify-content-center mt-4">
+      <button class="btn btn-primary btn-lg fw-bold"
+              (click)="openAddSupplierModal()">
+        <i class="fas fa-plus-circle"></i> Add Supplier
+      </button>
+    </div>
+  </div>
+
+  <!-- No suppliers -->
+  <ng-template #noSuppliers>
+    <p class="text-muted text-center mt-3">
+      No suppliers found for this company.
+    </p>
+  </ng-template>
+
+  <!-- ================= ADD SUPPLIER MODAL ================= -->
+  <div class="modal fade" #addSupplierModal tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">Add New Supplier</h5>
+          <button type="button" class="btn-close"
+                  (click)="closeAddSupplierModal()"></button>
+        </div>
+
+        <div class="modal-body">
+          <form (ngSubmit)="onAddSupplier()"
+                #supplierForm="ngForm"
+                novalidate>
+
+            <div class="mb-3">
+              <label class="form-label">Supplier Name</label>
+              <input type="text"
+                     class="form-control"
+                     [(ngModel)]="newSupplier.supplierName"
+                     name="supplierName"
+                     required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Contact Person</label>
+              <input type="text"
+                     class="form-control"
+                     [(ngModel)]="newSupplier.contactPerson"
+                     name="contactPerson"
+                     required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email"
+                     class="form-control"
+                     [(ngModel)]="newSupplier.email"
+                     name="email"
+                     required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="text"
+                     class="form-control"
+                     [(ngModel)]="newSupplier.phone"
+                     name="phone"
+                     required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Address</label>
+              <textarea class="form-control"
+                        [(ngModel)]="newSupplier.address"
+                        name="address"
+                        rows="2"
+                        required></textarea>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100"
+                    [disabled]="supplierForm.invalid">
+              Save Supplier
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade"
+      #editSupplierModal
+      tabindex="-1"
+      *ngIf="selectedSupplier">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">Edit Supplier</h5>
+          <button type="button" class="btn-close"
+                  (click)="closeEditSupplierModal()"></button>
+        </div>
+
+        <div class="modal-body">
+          <form (ngSubmit)="onUpdateSupplier()">
+
+            <div class="mb-3">
+              <label class="form-label">Supplier Name</label>
+              <input type="text"
+                    class="form-control"
+                    [(ngModel)]="selectedSupplier.supplierName"
+                    name="supplierName"
+                    required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Contact Person</label>
+              <input type="text"
+                    class="form-control"
+                    [(ngModel)]="selectedSupplier.contactPerson"
+                    name="contactPerson"
+                    required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email"
+                    class="form-control"
+                    [(ngModel)]="selectedSupplier.email"
+                    name="email"
+                    required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="text"
+                    class="form-control"
+                    [(ngModel)]="selectedSupplier.phone"
+                    name="phone"
+                    required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Address</label>
+              <textarea class="form-control"
+                        [(ngModel)]="selectedSupplier.address"
+                        name="address"
+                        rows="2"
+                        required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              Save Changes
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
