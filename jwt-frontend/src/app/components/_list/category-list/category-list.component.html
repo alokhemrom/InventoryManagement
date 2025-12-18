@@ -1,0 +1,147 @@
+<div class="container mt-5">
+  <!-- Error message display -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Company details header -->
+  <div class="text-center mb-4">
+    <h2 class="display-6 fw-bold text-primary">Categories in {{ companyDetails?.companyName }}</h2>
+    <p class="text-muted">Manage and organize product categories</p>
+  </div>
+
+  <!-- Category list table -->
+  <div class="table-responsive">
+    <table class="table table-striped table-hover shadow-sm text-center align-middle" *ngIf="categories.length > 0; else noCategories">
+      <thead class="table-primary text-white">
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Category Name</th>
+          <th scope="col">Description</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categories">
+          <td>{{ category.id }}</td>
+          <td>{{ category.categoryName }}</td>
+          <td>{{ category.description }}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary me-2 fw-bold" (click)="onEditCategory(category)">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="btn btn-sm btn-outline-danger fw-bold" (click)="onDeleteCategory(category.id)">
+              <i class="fas fa-trash-alt"></i> Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="d-flex justify-content-center mt-4">
+      <button class="btn btn-primary btn-lg fw-bold" (click)="openAddCategoryModal()"> <i class="fas fa-plus-circle"></i> Add Category</button>
+    </div>
+
+  </div>
+
+  <!-- No categories message -->
+  <ng-template #noCategories>
+    <p class="text-muted text-center mt-3">No categories found. Create your first category to get started.</p>
+  </ng-template>
+
+  <!-- Add Category Modal -->
+  <div class="modal fade" #addCategoryModal tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="addCategoryModalLabel">Add New Category</h5>
+          <button type="button" class="btn-close" aria-label="Close" (click)="closeAddModal()"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Add Category Form -->
+          <form (ngSubmit)="onAddCategory()" #categoryForm="ngForm" novalidate>
+            <div class="mb-3">
+              <label for="categoryName" class="form-label">Category Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="categoryName"
+                [(ngModel)]="newCategory.categoryName"
+                name="categoryName"
+                required
+                #categoryName="ngModel"
+              />
+              <div *ngIf="categoryName.invalid && (categoryName.dirty || categoryName.touched)" class="text-danger">
+                <small *ngIf="categoryName.errors?.['required']">Category name is required.</small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="categoryDescription" class="form-label">Description</label>
+              <textarea
+                class="form-control"
+                id="categoryDescription"
+                [(ngModel)]="newCategory.description"
+                name="description"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="closeAddModal()">Cancel</button>
+              <button type="submit" class="btn btn-primary" [disabled]="categoryForm.invalid">Add Category</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Category Modal -->
+  <div class="modal fade" #editCategoryModal tabindex="-1" aria-labelledby="editCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="editCategoryModalLabel">Edit Category</h5>
+          <button type="button" class="btn-close" aria-label="Close" (click)="closeEditModal()"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Edit Category Form -->
+          <form (ngSubmit)="onUpdateCategory(selectedCategory!.categoryName, selectedCategory!.description)" #editForm="ngForm" novalidate *ngIf="selectedCategory">
+            <div class="mb-3">
+              <label for="editCategoryName" class="form-label">Category Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="editCategoryName"
+                [(ngModel)]="selectedCategory.categoryName"
+                name="categoryName"
+                required
+                #editCategoryName="ngModel"
+              />
+              <div *ngIf="editCategoryName.invalid && (editCategoryName.dirty || editCategoryName.touched)" class="text-danger">
+                <small *ngIf="editCategoryName.errors?.['required']">Category name is required.</small>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="editCategoryDescription" class="form-label">Description</label>
+              <textarea
+                class="form-control"
+                id="editCategoryDescription"
+                [(ngModel)]="selectedCategory.description"
+                name="description"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="closeEditModal()">Cancel</button>
+              <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid">Update Category</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

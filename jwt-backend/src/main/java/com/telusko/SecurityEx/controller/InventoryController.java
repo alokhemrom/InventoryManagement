@@ -46,4 +46,9 @@ public class InventoryController {
     public List<Inventory> getOutOfStockInventories(@PathVariable Long companyId) {
         return inventoryService.getOutOfStockInventories(companyId);
     }
+
+    @GetMapping("/{companyId}/category/{categoryId}")
+    public List<Inventory> getInventoriesByCategory(@PathVariable Long companyId, @PathVariable Long categoryId) {
+        return inventoryService.getInventoriesByCategory(companyId, categoryId);
+    }
 }

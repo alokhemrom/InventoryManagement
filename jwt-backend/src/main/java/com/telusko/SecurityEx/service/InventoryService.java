@@ -7,9 +7,11 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import com.telusko.SecurityEx.exception.ResourceNotFoundException;
+import com.telusko.SecurityEx.model.Category;
 import com.telusko.SecurityEx.model.Company;
 import com.telusko.SecurityEx.model.Inventory;
 import com.telusko.SecurityEx.model.Users;
+import com.telusko.SecurityEx.repo.CategoryRepo;
 import com.telusko.SecurityEx.repo.CompanyRepo;
 import com.telusko.SecurityEx.repo.InventoryRepo;
 import com.telusko.SecurityEx.repo.UserRepo;
@@ -27,6 +29,9 @@ public class InventoryService{
 
     @Autowired
     private UserRepo userRepo;
+
+    @Autowired
+    private CategoryRepo categoryRepo;
 
     @Transactional
     public Inventory addInventory(Long companyId, Inventory inventory) {
@@ -65,6 +70,9 @@ public class InventoryService{
             }
             if (updatedInventory.getPrice() != 0) {
                 inventory.setPrice(updatedInventory.getPrice());
+            }
+            if (updatedInventory.getCategory() != null) {
+                inventory.setCategory(updatedInventory.getCategory());
             }
             return inventoryRepo.save(inventory);
         } else {
@@ -124,4 +132,18 @@ public class InventoryService{
             throw new AccessDeniedException("Unauthorized access");
         }
     }
+
+    public List<Inventory> getInventoriesByCategory(Long companyId, Long categoryId) {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        Users user = userRepo.findByUsername(username);
+
+        if (user.getRole().equals("ADMIN") || user.getCompany().getId().equals(companyId)) {
+            Category category = categoryRepo.findById(categoryId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
+            return inventoryRepo.findByCategory(category);
+        } else {
+            throw new AccessDeniedException("Unauthorized access");
+        }
+    }
 }
+
