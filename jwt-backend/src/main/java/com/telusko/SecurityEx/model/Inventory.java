@@ -29,4 +29,62 @@ public class Inventory {
     @JoinColumn(name = "category_id", referencedColumnName = "id", nullable = true)
     @JsonBackReference
     private Category category;
+
+    // Explicit getters and setters used heavily in the service layer
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Integer getQtyInStock() {
+        return qtyInStock;
+    }
+
+    public void setQtyInStock(Integer qtyInStock) {
+        this.qtyInStock = qtyInStock;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public Company getCompany() {
+        return company;
+    }
+
+    public void setCompany(Company company) {
+        this.company = company;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
 }
