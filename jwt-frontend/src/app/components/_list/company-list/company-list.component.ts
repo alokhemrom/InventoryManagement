@@ -102,4 +102,8 @@ export class CompanyListComponent {
   onReadEmployee(companyId: number): void{
     this.router.navigate(['/employee-list',companyId]);
   }
+
+  onReadSupplier(companyId: number): void{
+    this.router.navigate(['/supplier-list',companyId]);
+  }
 }
