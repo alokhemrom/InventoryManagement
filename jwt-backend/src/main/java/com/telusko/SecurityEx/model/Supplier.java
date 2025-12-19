@@ -1,6 +1,7 @@
 package com.telusko.SecurityEx.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,7 +17,7 @@ import java.util.List;
 public class Supplier {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private long id;
+    private Long id;
     private String supplierName;
     private String contactPerson;
     private String email;
@@ -28,7 +29,5 @@ public class Supplier {
     @JoinColumn(name="company_id" ,referencedColumnName = "id" ,nullable = false)
     @JsonBackReference
     private Company company;
-
-
 
 }

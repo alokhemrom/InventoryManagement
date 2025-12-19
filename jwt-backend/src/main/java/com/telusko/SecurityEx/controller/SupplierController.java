@@ -27,6 +27,7 @@ public class SupplierController {
     public List<Supplier> getAllSuppliers() {
         return supplierService.getAllSuppliers();
     }
+
     @PostMapping("/{companyId}")
     public Supplier addSupplier(@PathVariable Long companyId, @RequestBody Supplier supplier) {
         return supplierService.addSupplier(companyId, supplier);

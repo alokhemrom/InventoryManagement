@@ -63,9 +63,13 @@ public class InventoryService{
             if (updatedInventory.getQtyInStock() != null) {
                 inventory.setQtyInStock(updatedInventory.getQtyInStock());
             }
+            if (updatedInventory.getSupplier() != null) {
+                inventory.setSupplier(updatedInventory.getSupplier());
+            }
             if (updatedInventory.getPrice() != 0) {
                 inventory.setPrice(updatedInventory.getPrice());
             }
+
             return inventoryRepo.save(inventory);
         } else {
             throw new AccessDeniedException("Unauthorized access");

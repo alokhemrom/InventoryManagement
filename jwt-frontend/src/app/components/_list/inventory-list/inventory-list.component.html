@@ -46,6 +46,7 @@
         <th scope="col">Description</th>
         <th scope="col">Quantity in Stock</th>
         <th scope="col">Price</th>
+        <th scope="col">Supplier</th>
         <th scope="col" class="text-center">Actions</th>
       </tr>
     </thead>
@@ -56,6 +57,7 @@
         <td>{{ inventory.description }}</td>
         <td [class.text-danger]="inventory.qtyInStock === 0">{{ inventory.qtyInStock }}</td>
         <td>{{ inventory.price | currency }}</td>
+        <td>{{ inventory.supplier?.supplierName || 'N/A' }}</td>
         <td class="text-center">
           <button class="btn btn-outline-secondary btn-sm me-2 fw-bold" (click)="onEditInventory(inventory)">
             <i class="fas fa-edit"></i> Edit
@@ -70,7 +72,7 @@
 
   <!-- Button to open modal for adding inventory -->
   <div class="d-flex justify-content-center mt-4">
-    <button class="btn btn-primary btn-lg fw-bold" (click)="openAddInventoryModal()"> <i class="fas fa-plus-circle"></i> Add Employee</button>
+    <button class="btn btn-primary btn-lg fw-bold" (click)="openAddInventoryModal()"> <i class="fas fa-plus-circle"></i> Add Inventory</button>
   </div>
 
   <!-- No inventories message -->
@@ -137,6 +139,17 @@
                 required
                 min="1"
               />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Supplier (Optional)</label>
+              <select class="form-select"
+                      [(ngModel)]="selectedSupplierId"
+                      name="supplierId">
+                <option [ngValue]="null">Select Supplier (Optional)</option>
+                <option *ngFor="let s of suppliers" [ngValue]="s.id">
+                  {{ s.supplierName }}
+                </option>
+              </select>
             </div>
 
             <button type="submit" class="btn btn-primary" [disabled]="inventoryForm.invalid">Save Inventory</button>
@@ -210,7 +223,17 @@
                 min="1"
               />
             </div>
-
+            <div class="mb-3">
+              <label class="form-label">Supplier (Optional)</label>
+              <select class="form-select"
+                      [(ngModel)]="editSupplierId"
+                      name="editSupplierId">
+                <option [ngValue]="null">No Supplier</option>
+                <option *ngFor="let s of suppliers" [ngValue]="s.id">
+                  {{ s.supplierName }}
+                </option>
+              </select>
+            </div>
             <button type="submit" class="btn btn-primary" [disabled]="!inventoryProductName.value || !inventoryDescription.value || !inventoryPrice.value">Save Changes</button>
           </form>
         </div>

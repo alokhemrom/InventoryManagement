@@ -26,5 +26,9 @@ public class Inventory {
     @JsonBackReference
     private Company company;
 
+    @ManyToOne(optional = true)
+    @JoinColumn(name="supplier_id",referencedColumnName = "id",nullable = true)
+    private Supplier supplier;
+
 
 }
